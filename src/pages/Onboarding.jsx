@@ -1,11 +1,12 @@
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { Books, Bell, Camera } from '@phosphor-icons/react'
+import { Stack, Bell, Camera } from '@phosphor-icons/react'
 import { useLang } from '../contexts/LangContext'
 
 const slides = [
   {
-    icon: Books,
+    icon: Stack,
+    useLogo: true,
     colorClass: 'text-primary',
     bgClass: 'bg-primary/10',
     titleKey: 'slide1Title',
@@ -60,10 +61,18 @@ export default function Onboarding() {
 
       {/* Content */}
       <div className="relative z-10 flex-1 flex flex-col items-center justify-center gap-8 w-full max-w-sm">
-        {/* Icon */}
-        <div className={`w-32 h-32 rounded-[2.5rem] ${slide.bgClass} flex items-center justify-center glass animate-zoom-in`}>
-          <Icon size={64} weight="duotone" className={slide.colorClass} />
-        </div>
+        {/* Icon / Logo */}
+        {slide.useLogo ? (
+          <img
+            src="/icons/logo.png"
+            alt="Homework Organizer"
+            className="w-16 h-16 rounded-2xl object-cover animate-zoom-in"
+          />
+        ) : (
+          <div className={`w-32 h-32 rounded-[2.5rem] ${slide.bgClass} flex items-center justify-center glass animate-zoom-in`}>
+            <Icon size={64} weight="duotone" className={slide.colorClass} />
+          </div>
+        )}
 
         {/* Text */}
         <div className="text-center space-y-3 animate-fade-in">
@@ -93,7 +102,7 @@ export default function Onboarding() {
       </div>
 
       {/* CTA button */}
-      <div className="relative z-10 w-full max-w-sm">
+      <div className="relative z-10 w-full max-w-sm mx-auto">
         <button
           onClick={next}
           className="shine-container w-full py-4 rounded-2xl bg-primary/90 text-white font-bold tracking-tight shadow-lg shadow-primary/20 active:scale-95 transition-transform backdrop-blur-md"
