@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { useAuth } from '../contexts/AuthContext'
 import { useLang } from '../contexts/LangContext'
 import { useDeveres } from '../hooks/useDeveres'
@@ -7,6 +7,7 @@ import DeverForm from '../components/DeverForm'
 import CompletionModal from '../components/CompletionModal'
 import BottomNav from '../components/BottomNav'
 import { useToast } from '../components/Toast'
+import { subscribeToPush, isPushSubscribed } from '../lib/push'
 
 function Skeleton() {
   return (
@@ -32,7 +33,12 @@ export default function Dashboard() {
   const [editingDever, setEditingDever] = useState(null)
   const [completingDever, setCompletingDever] = useState(null)
 
-  // Dynamically import CompletionModal to avoid circular deps
+  useEffect(() => {
+    if (user && !isPushSubscribed()) {
+      subscribeToPush(user.id).catch(() => {})
+    }
+  }, [user])
+
   async function handleSave(data) {
     if (editingDever) {
       await editar(editingDever.id, data)
