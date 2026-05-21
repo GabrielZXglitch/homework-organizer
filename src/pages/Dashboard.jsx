@@ -1,10 +1,10 @@
 import { useState } from 'react'
-import { SignOut, User } from '@phosphor-icons/react'
 import { useAuth } from '../contexts/AuthContext'
 import { useLang } from '../contexts/LangContext'
 import { useDeveres } from '../hooks/useDeveres'
 import DeverCard from '../components/DeverCard'
 import DeverForm from '../components/DeverForm'
+import CompletionModal from '../components/CompletionModal'
 import BottomNav from '../components/BottomNav'
 import { useToast } from '../components/Toast'
 
@@ -33,8 +33,6 @@ export default function Dashboard() {
   const [completingDever, setCompletingDever] = useState(null)
 
   // Dynamically import CompletionModal to avoid circular deps
-  const [CompletionModal, setCompletionModal] = useState(null)
-
   async function handleSave(data) {
     if (editingDever) {
       await editar(editingDever.id, data)
@@ -136,38 +134,12 @@ export default function Dashboard() {
 
       {/* Completion modal */}
       {completingDever && (
-        <CompletionModalLazy
+        <CompletionModal
           dever={completingDever}
           onConfirm={handleConfirmComplete}
           onClose={() => setCompletingDever(null)}
         />
       )}
-    </div>
-  )
-}
-
-// Lazy inline — Phase 4 will replace with real component
-function CompletionModalLazy({ dever, onConfirm, onClose }) {
-  const { t } = useLang()
-  return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center px-4" onClick={onClose}>
-      <div className="absolute inset-0 backdrop-blur-md bg-black/40" />
-      <div
-        className="relative z-10 glass w-full max-w-sm rounded-[2.5rem] p-8 animate-zoom-in"
-        onClick={e => e.stopPropagation()}
-      >
-        <h2 className="text-2xl font-black tracking-tight text-slate-900 dark:text-white mb-4">{t.completeTitle}</h2>
-        <p className="text-slate-600 dark:text-slate-300 mb-6 font-medium">{dever.titulo}</p>
-        <div className="flex gap-3">
-          <button onClick={onClose} className="flex-1 py-4 rounded-2xl glass font-bold text-slate-700 dark:text-slate-300">{t.cancel}</button>
-          <button
-            onClick={() => onConfirm(dever, null)}
-            className="shine-container flex-1 py-4 rounded-2xl bg-success/90 text-white font-bold shadow-lg shadow-success/20 backdrop-blur-md"
-          >
-            {t.confirmComplete}
-          </button>
-        </div>
-      </div>
     </div>
   )
 }
