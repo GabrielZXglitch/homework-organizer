@@ -7,9 +7,9 @@ import ProtectedRoute from './components/ProtectedRoute'
 import Onboarding from './pages/Onboarding'
 import Login from './pages/Login'
 import Dashboard from './pages/Dashboard'
+import Historico from './pages/Historico'
 
-// Phase 5+ pages (stubs)
-const Historico = () => <div className="flex items-center justify-center min-h-dvh bg-slate-50 dark:bg-[#030712] text-slate-900 dark:text-white font-bold text-2xl">Histórico</div>
+// Phase 7 stub
 const Configuracoes = () => <div className="flex items-center justify-center min-h-dvh bg-slate-50 dark:bg-[#030712] text-slate-900 dark:text-white font-bold text-2xl">Configurações</div>
 
 export default function App() {
