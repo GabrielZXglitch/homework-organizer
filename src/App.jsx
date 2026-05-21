@@ -3,13 +3,13 @@ import { AuthProvider } from './contexts/AuthContext'
 import { LangProvider } from './contexts/LangContext'
 import { ThemeProvider } from './contexts/ThemeContext'
 import ProtectedRoute from './components/ProtectedRoute'
+import Onboarding from './pages/Onboarding'
+import Login from './pages/Login'
 
-// Pages (stubs for Phase 1)
-const Onboarding = () => <div className="flex items-center justify-center min-h-dvh text-slate-900 dark:text-white font-bold text-2xl">Onboarding</div>
-const Login = () => <div className="flex items-center justify-center min-h-dvh text-slate-900 dark:text-white font-bold text-2xl">Login</div>
-const Dashboard = () => <div className="flex items-center justify-center min-h-dvh text-slate-900 dark:text-white font-bold text-2xl">Dashboard</div>
-const Historico = () => <div className="flex items-center justify-center min-h-dvh text-slate-900 dark:text-white font-bold text-2xl">Histórico</div>
-const Configuracoes = () => <div className="flex items-center justify-center min-h-dvh text-slate-900 dark:text-white font-bold text-2xl">Configurações</div>
+// Phase 3+ pages (stubs until implemented)
+const Dashboard = () => <div className="flex items-center justify-center min-h-dvh bg-slate-50 dark:bg-[#030712] text-slate-900 dark:text-white font-bold text-2xl">Dashboard</div>
+const Historico = () => <div className="flex items-center justify-center min-h-dvh bg-slate-50 dark:bg-[#030712] text-slate-900 dark:text-white font-bold text-2xl">Histórico</div>
+const Configuracoes = () => <div className="flex items-center justify-center min-h-dvh bg-slate-50 dark:bg-[#030712] text-slate-900 dark:text-white font-bold text-2xl">Configurações</div>
 
 export default function App() {
   return (
